@@ -155,7 +155,7 @@ await t('結果の写真（最後の一舟）にたこ焼きが写っている',
   expect(v.brown > 500 && v.n >= 4, v); return v
 })
 await t('結果画像（1080x1350）を保存できる', async () => {
-  const dl = q.waitForEvent('download'); await q.click('#bSave'); const d = await dl
+  const dl = q.waitForEvent('download'); await q.evaluate(() => tk.saveImage()); const d = await dl
   const path = `${ROOT}/shots/card.png`; await d.saveAs(path); const size = statSync(path).size
   const dim = await q.evaluate(async () => { const c = await tk.drawCard(); return [c.width, c.height] })
   expect(d.suggestedFilename() === 'takoyaki-spin.png' && size > 80000 && dim[0] === 1080 && dim[1] === 1350, { f: d.suggestedFilename(), size, dim }); return { size }

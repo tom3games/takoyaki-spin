@@ -492,9 +492,9 @@ function applyLang() {
   document.documentElement.lang = S.lang
   for (const el of $$('[data-t]')) el.textContent = T(el.dataset.t)
   $('#langTxt').textContent = S.lang === 'ja' ? 'EN' : 'JA'
+  $('#bTitle').setAttribute('aria-label', S.lang === 'ja' ? 'タイトルへ' : 'Title')
   const lb = $('#logoB'); lb.innerHTML = (S.lang === 'ja' ? 'くるくる' : 'SPIN').split('').map(ch => `<span>${ch}</span>`).join('')
   for (const k of [1, 2, 3, 4]) $('#how' + k).textContent = fmt(T(`how${k}T`), { tap: tapWord() })
-  $('#saveTxt').textContent = canShare() ? T('share') : T('save')
   document.title = T('title')
   showTut(); orderKey = ''
   if (S.view === 'result' && S.result) fillResult(true)
@@ -807,7 +807,6 @@ function boot() {
   on('#bHow', () => { Snd.sfx('tap'); go('vHow') })
   on('#bHowBack', () => { Snd.sfx('tap'); go('vTitle') })
   on('#bAgain', () => { Snd.sfx('tap'); startGame() })
-  on('#bSave', () => saveImage())
   on('#bX', () => { Snd.sfx('tap'); postX() })
   on('#bTitle', () => { Snd.sfx('tap'); go('vTitle') })
   on('#bLang', () => { S.lang = S.lang === 'ja' ? 'en' : 'ja'; try { localStorage.setItem('tk.lang', S.lang) } catch (e) {} applyLang() })

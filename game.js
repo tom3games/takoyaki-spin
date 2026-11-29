@@ -492,7 +492,7 @@ function applyLang() {
   document.documentElement.lang = S.lang
   for (const el of $$('[data-t]')) el.textContent = T(el.dataset.t)
   $('#langTxt').textContent = S.lang === 'ja' ? 'EN' : 'JA'
-  $('#bTitle').setAttribute('aria-label', S.lang === 'ja' ? 'タイトルへ' : 'Title'); $('#bX').setAttribute('aria-label', S.lang === 'ja' ? 'Xでポスト' : 'Post on X')
+  $('#bTitle').setAttribute('aria-label', S.lang === 'ja' ? 'タイトルへ' : 'Title'); $('#bX').setAttribute('aria-label', S.lang === 'ja' ? 'Xでポスト' : 'Post on X'); $('#bHow').setAttribute('aria-label', S.lang === 'ja' ? '遊び方' : 'How to play')
   const lb = $('#logoB'); lb.innerHTML = (S.lang === 'ja' ? 'くるくる' : 'SPIN').split('').map(ch => `<span>${ch}</span>`).join('')
   for (const k of [1, 2, 3, 4]) $('#how' + k).textContent = fmt(T(`how${k}T`), { tap: tapWord() })
   document.title = T('title')

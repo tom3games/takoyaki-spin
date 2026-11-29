@@ -68,7 +68,7 @@ const variance3d = p => p.evaluate(() => {
 // Xでポスト: 押すと新しいタブで x.com/intent/post が開く（x.com は偽の応答で受ける）
 async function xPost(pg) {
   await pg.context().route('https://x.com/**', r => r.fulfill({ status: 200, contentType: 'text/html', body: '<title>x</title>ok' }))
-  const b = await pg.evaluate(() => { const el = document.querySelector('#bX'), r = el.getBoundingClientRect(); return { vis: !!el.offsetParent && getComputedStyle(el.closest('.rBtns') || el).visibility !== 'hidden' && r.width > 60 && r.height >= 38, clip: el.scrollWidth > el.clientWidth + 1, label: el.innerText.trim() } })
+  const b = await pg.evaluate(() => { const el = document.querySelector('#bX'), r = el.getBoundingClientRect(); return { vis: !!el.offsetParent && getComputedStyle(el.closest('.rBtns') || el).visibility !== 'hidden' && r.width >= 44 && r.height >= 38, clip: el.scrollWidth > el.clientWidth + 1, label: el.getAttribute("aria-label") } })
   const [pop] = await Promise.all([pg.waitForEvent('popup', { timeout: 6000 }), pg.click('#bX')])
   await pop.waitForLoadState().catch(() => {}); const url = pop.url(); await pop.close()
   const u = new URL(url), api = await pg.evaluate(() => ({ text: tk.xText(), url: tk.GAME_URL }))

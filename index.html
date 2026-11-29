@@ -188,6 +188,9 @@ button{font-family:inherit;color:inherit;font-size:inherit}
 .tier-gold .rankTxt .n{color:var(--gold)}.tier-red .rankTxt .n{color:#ff7a5a}.tier-black .rankTxt .n{color:#c9c2d8}
 .rBtns{flex:none;width:100%;display:flex;flex-direction:column;gap:8px}
 .rBtns .btn{white-space:nowrap}
+.btn.xsq{flex:0 0 60px;width:60px;align-self:stretch;padding:0;min-width:0}
+@media (max-height:700px){.btn.xsq{flex-basis:50px;width:50px}}
+.btn.xsq svg{width:24px;height:24px;fill:#fff;stroke:none}
 #bX{font-size:16px;padding:0 10px;gap:8px}
 .homeIcon{position:fixed;z-index:50;top:max(10px,env(safe-area-inset-top));left:max(10px,env(safe-area-inset-left));width:44px;height:40px;padding:0;border-radius:12px;border:0;background:rgba(18,14,34,.72);box-shadow:inset 0 0 0 2px rgba(255,246,216,.3);color:var(--cream);display:flex;align-items:center;justify-content:center;cursor:pointer}
 .homeIcon svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
@@ -298,9 +301,7 @@ body.gloom #shade{opacity:1}
       <div class="rBtns">
         <div class="row">
           <button class="btn red" id="bAgain"><svg viewBox="0 0 24 24"><path d="M4 12a8 8 0 1 0 2.5-5.8M4 4v5h5"/></svg><span data-t="again">もう一回焼く</span></button>
-        </div>
-        <div class="row">
-          <button class="btn xpost" id="bX"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg><span data-t="post">Xでポスト</span></button>
+          <button class="btn xpost xsq" id="bX" aria-label="Xでポスト"><svg class="xl" viewBox="0 0 24 24" aria-hidden="true"><path d="M18.24 2.25h3.31l-7.23 8.26 8.5 11.24h-6.65l-5.21-6.82-5.97 6.82H1.68l7.73-8.84L1.25 2.25h6.83l4.71 6.23zm-1.16 17.52h1.83L7.08 4.13H5.12z"/></svg></button>
         </div>
       </div>
     </div>
@@ -332,7 +333,7 @@ body.gloom #shade{opacity:1}
 </script>
 <script src="data.js?v=2"></script>
 <script src="snd.js?v=2"></script>
-<script type="module" src="game.js?v=3"></script>
+<script type="module" src="game.js?v=4"></script>
 <script src="support.js?v=7" data-ja="たこ焼き" data-en="takoyaki"></script>
 </body>
 </html>
